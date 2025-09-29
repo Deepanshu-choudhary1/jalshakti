@@ -1,0 +1,16 @@
+// src/components/Charts.jsx
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+
+export default function Charts({ stats }) {
+  const data = stats.trends || [];
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <LineChart data={data}>
+        <XAxis dataKey="date" />
+        <YAxis />
+        <Tooltip />
+        <Line type="monotone" dataKey="reports" stroke="#2563eb" />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}

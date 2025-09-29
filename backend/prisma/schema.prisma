@@ -1,0 +1,62 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CITIZEN)
+  reputation Int     @default(0)
+  reports   Report[]
+  createdAt DateTime @default(now())
+}
+
+model Report {
+  id          Int      @id @default(autoincrement())
+  hazardType  String
+  description String
+  mediaUrl    String?
+  status      String   @default("UNVERIFIED")
+  location    Unsupported("geometry(Point, 4326)")
+  reporter    User     @relation(fields: [reporterId], references: [id])
+  reporterId  Int
+  createdAt   DateTime @default(now())
+}
+
+model SocialPost {
+  id        Int      @id @default(autoincrement())
+  platform  String
+  content   String
+  sentiment String
+  location  Unsupported("geometry(Point, 4326)")
+  timestamp DateTime @default(now())
+}
+
+model Alert {
+  id        Int      @id @default(autoincrement())
+  type      String
+  severity  String
+  issuedTo  Int?
+  createdAt DateTime @default(now())
+}
+model HazardConfig {
+  id        Int      @id @default(autoincrement())
+  category  String
+  threshold Int
+}
+
+
+enum Role {
+  CITIZEN
+  OFFICIAL
+  ANALYST
+  ADMIN
+}
