@@ -1,4 +1,5 @@
 // src/components/Charts.jsx
+import React from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 export default function Charts({ stats }) {

@@ -1,4 +1,5 @@
 // src/utils/offlineDB.js
+import React from "react";
 import { openDB } from "idb";
 
 const DB_NAME = "hazardReports";

@@ -1,4 +1,4 @@
-// src/hooks/useReportSync.js
+import React from "react";
 import { useEffect } from "react";
 import api from "../utils/api";
 import { getPending, removeReport } from "../utils/offlineDB";

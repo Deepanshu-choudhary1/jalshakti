@@ -2,6 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Override Leaflet styles for cross-browser compatibility */
+.leaflet-overlay-pane svg {
+  user-select: none;
+  /* Standard */
+  -webkit-user-select: none;
+  /* Chrome, Safari */
+  -moz-user-select: none;
+  /* Firefox */
+}
+
+/* Text size adjustment for mobile browsers */
+html,
+:host {
+  -webkit-text-size-adjust: 100%;
+  /* Safari, older WebKit */
+  -moz-text-size-adjust: 100%;
+  /* Firefox */
+  text-size-adjust: 100%;
+  /* Modern standard */
+}
+
 body {
-  @apply bg-gray-50 text-gray-900;
+  background-color: #f9fafb; /* Tailwind bg-gray-50 */
+  color: #111827; /* Tailwind text-gray-900 */
+  font-family: 'Inter', sans-serif;
+  text-size-adjust: 100%;
+  /* fallback for modern browsers */
+}
+
+/* Utility for disabling text selection */
+.user-select-none {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+/* Prevent dragging of elements/images in WebKit */
+* {
+  -webkit-user-drag: none;
+}
+
+/* Example replacement for non-standard -ms-zoom */
+.zoom-example {
+  transform: scale(1);
+  /* Standard alternative */
 }

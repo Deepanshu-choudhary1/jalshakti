@@ -1,4 +1,5 @@
 // src/components/CommunityMap.jsx
+import React from "react";
 import { useEffect, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import api from "../utils/api";

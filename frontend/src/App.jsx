@@ -1,30 +1,39 @@
-// src/App.jsx
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./pages/login.jsx";
-import Register from "./pages/register.jsx";
-import Dashboard from "./pages/dashboard.jsx";
-import Community from "./pages/community.jsx";
-// import Learn from "./pages/Learn.jsx";
-import ReportForm from "./components/ReportForm.jsx";
-import Navbar from "./components/Navbar.jsx";
-import useReportSync from "./hooks/useReportSync";
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Login from "./features/auth/Login";
+import Register from "./features/auth/Register";
+import ReportForm from "./features/reports/ReportForm";
+import Dashboard from "./features/dashboard/Dashboard";
+import SocialTrends from "./features/social/SocialTrends";
+import Alerts from "./features/alerts/Alerts";
+import LandingPage from "./pages/LandingPage";
+import AdminPanel from "./pages/AdminPanel";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
-  useReportSync();
-
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-gray-50">
-        <Navbar />
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 p-4">
         <Routes>
-          <Route path="/" element={<Community />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/report" element={<ReportForm />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/report" element={<ReportForm />} />
-          {/* <Route path="/learn" element={<Learn />} /> */}
+          <Route path="/social" element={<SocialTrends />} />
+          <Route path="/alerts" element={<Alerts />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminPanel />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-      </div>
-    </BrowserRouter>
+      </main>
+    </div>
   );
 }
